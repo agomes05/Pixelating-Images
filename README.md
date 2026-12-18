@@ -147,7 +147,9 @@ Whenever a control changes, the notebook shows three panels side by side: the or
 
 For the physical build, the notebook exports **`cube_face_guide.csv`**, which has one row per cube (2,500 rows for the 50 × 50 mosaic). The columns `r1c1` through `r3c3` give the color name of each of the nine stickers on that cube face.
 
-**WRITE ABOUT THE WEBSITE AND LINK IT HERE**
+In addition to the Jupyter notebook, we created an interactive website that allows users to upload their own images and experiment with the different image processing techniques explored throughout our project. Users can adjust the resolution, switch between traditional pixelation and superpixelation, experiment with different dithering algorithms, and create their own custom color palettes. The website displays the original and processed images side by side, making it easy to visually compare how each adjustment affects the final result. We also included information buttons that explain how the different algorithms work. Our goal was to make the project more accessible and allow users to explore our research questions without needing any programming experience.
+
+**Link**: https://pixel-lab-midd.deroy777.chatgpt.site
 
 ### 2.10 How to reproduce
 
