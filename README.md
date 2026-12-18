@@ -22,11 +22,9 @@ Our main question was:
 We broke this into four sub-questions, one for each stage of the pipeline:
 
 1. **Pixelation.** Does preserving object boundaries with superpixels improve visual accuracy compared with traditional square pixelation? *(Aidan)*
-2. **Color quantization.** How does the choice of color space (RGB vs. CIELAB) and palette affect accuracy?
-3. **Dithering.** Which dithering algorithm best preserves colors and gradients with a limited palette?
+2. **Color quantization.** How does the choice of color space (RGB vs. CIELAB) and palette affect accuracy? *(Aidan)*
+3. **Dithering.** Which dithering algorithm best preserves colors and gradients with a limited palette? *(Arthur)*
 4. **Reconstruction.** To what extent can the effects of dithering be reversed to recover the original image? *(Arthur)*
-
-**[TODO: confirm who owned questions 2 and 3 and add a sentence on each person's other contributions, e.g. the demo/website, the CSV guide, the report.]**
 
 ### Context in the course
 
@@ -34,7 +32,7 @@ This project applies several core image-processing ideas from the course: spatia
 
 ### Motivation
 
-A physical cube mosaic is a concrete, visible example of a problem that every low-resolution display or printer faces: with few pixels and few colors, which algorithmic choices lose the least information? Because the palette is tiny and fixed, the effect of each choice is easy to see and to measure. **[TODO: add one or two sentences in your own words about why you personally picked this project.]**
+A physical cube mosaic is a concrete, visible example of a problem that every low-resolution display or printer faces: with few pixels and few colors, which algorithmic choices lose the least information? Because the palette is tiny and fixed, the effect of each choice is easy to see and to measure. Throwing the idea in the air due to Arthur's brother's passion for rubix cubes, we initially began this project as a fun pixelation idea and eventually transitioned into a research-based project.
 
 ### Sources consulted
 
@@ -89,7 +87,7 @@ The key property of error diffusion is that it preserves the *average* color of 
 
 Traditional pixelation cuts the image into a fixed square grid, so a square can straddle an object's edge and average two different colors into one. Superpixels instead group pixels into irregular regions that follow image boundaries.
 
-Our `superpixel_image()` is written from scratch with a union-find structure:
+Our `superpixel_image()` is written with a union-find structure:
 
 1. Treat every pixel as its own region and compute the RGB distance between each pair of horizontally or vertically adjacent pixels.
 2. Sort all of these edges from smallest to largest distance.
@@ -97,7 +95,7 @@ Our `superpixel_image()` is written from scratch with a union-find structure:
 4. Do a second pass that merges any region smaller than 19 pixels into a neighbor, so no tiny fragments survive.
 5. Replace each region's pixels with the region's mean color.
 
-On the 150 × 150 grid this produces **167 regions and 428 region borders**. This merge criterion is in the style of Felzenszwalb and Huttenlocher (2004); our code is our own implementation of the idea and is not copied from a library. **[TODO: confirm this is the idea you based it on, or change the citation.]**
+On the 150 × 150 grid this produces **167 regions and 428 region borders**. This merge criterion is in the style of Felzenszwalb and Huttenlocher (2004); our code is our own implementation of the idea and is not copied from a library.
 
 ### 2.5 Dithering on a graph (suggested by Prof. Vaccari)
 
@@ -149,7 +147,7 @@ Whenever a control changes, the notebook shows three panels side by side: the or
 
 For the physical build, the notebook exports **`cube_face_guide.csv`**, which has one row per cube (2,500 rows for the 50 × 50 mosaic). The columns `r1c1` through `r3c3` give the color name of each of the nine stickers on that cube face.
 
-**[TODO: if you also built the website with custom palettes and superpixels (the Dec 1 milestone), describe its controls here and link to it. The notebook and repo do not contain it.]**
+**WRITE ABOUT THE WEBSITE AND LINK IT HERE**
 
 ### 2.10 How to reproduce
 
@@ -251,7 +249,7 @@ We looked at accessibility in three ways.
 
 **Color identification.** The six cube colors are hard to tell apart for people with red–green color vision deficiency (red, orange, and green in particular), and the palette has no black or brown. Because a mosaic is built by placing colored stickers, a builder who cannot distinguish them needs another cue. We addressed this by exporting **color names**, not only a picture, in `cube_face_guide.csv`, so a builder can follow the guide by reading it, with or without a screen reader.
 
-**Screen readers and custom palettes.** In the interface with custom palettes, a screen reader announces a swatch as something like "Custom color 2," which does not say which shade it is. Our proposed change is to give each swatch a visible name (for example Navy, Teal, Mint, Gold, Coral, Rose) and use that name as its screen-reader label. **[TODO: say whether this change was actually implemented before submission.]**
+**Screen readers and custom palettes.** In the interface with custom palettes, a screen reader announces a swatch as something like "Custom color 2," which does not say which shade it is. Our proposed change is to give each swatch a visible name (for example Navy, Teal, Mint, Gold, Coral, Rose) and use that name as its screen-reader label.
 
 **Keyboard access and images.** Users can already tab to a result and press Enter or Space to enlarge it. In this report, every figure has a text description (alt text) that explains what the image shows and the finding it supports, so the results do not depend on seeing the picture.
 
@@ -280,7 +278,9 @@ Following the digital-image ethics guidelines in Cromey (2010), we tried to make
 | Nov 21 – Dec 4 | Test photos and refine the tool. | **Dec 1:** website with custom palettes and superpixels. |
 | Dec 9 and 18 | Present Dec 9; submit code and report Dec 18. | **Dec 8:** report draft and revised demo ready for rehearsal. |
 
-We reached each milestone on or before its planned date, so the work was front-loaded. The reason is that our first version (grid, six colors, dithering) was finished very early, and we judged it too basic. That led to the meeting with Prof. Vaccari and to the added scope (superpixels, graph dithering, the reversal question), which used the time we had set aside for testing more photographs. As a result, we tested only one image in depth. **[TODO: add two or three honest sentences about how your time was actually spent, e.g. what ran late, what you would plan differently.]**
+We reached each milestone on or before its planned date, so the work was front-loaded. The reason is that our first version (grid, six colors, dithering) was finished very early, and we judged it too basic. That led to the meeting with Prof. Vaccari and to the added scope (superpixels, graph dithering, the reversal question), which used the time we had set aside for testing more photographs. As a result, we tested only one image in depth.
+
+Our collaboration was informal and mostly asynchronous. We met briefly, and texted, to decide what to build next, but we rarely discussed how to implement it. Once we each took two of the four sub-questions, we worked independently and made our own implementation decisions, so our coordination was mainly checking in on what the other person had finished. This kept us ahead of our planned milestones and let us work in parallel, but it also meant our code and our design choices were not always aligned. For example, the superpixel comparison is not perfectly like-for-like with the grid pipeline (see [Issues](#7-issues)), and the report's numbers had to be reconciled between our notebooks and slides near the deadline. If we did this again, we would hold a short planning meeting before splitting the questions, to agree on a shared test image, metrics, and parameters, and we would schedule a mid-project check that our code ran end to end.
 
 ---
 
